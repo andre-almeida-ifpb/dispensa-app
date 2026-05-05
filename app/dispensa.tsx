@@ -1,53 +1,21 @@
+import { IItemDispensa, ISecao, useDispensa } from '@/contextos/ContextoDispensa';
 import Feather from '@expo/vector-icons/Feather';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { Button, SectionList, Text, View } from "react-native";
 
-const dispensa = [
-  {
-    nome: 'Frios e Laticínios',
-    data: [
-      {
-        id: 1,
-        nome: 'Iogurte',
-        qtd: 0
-      },
-      {
-        id: 2,
-        nome: 'Leite',
-        qtd: 0
-      },
-      {
-        id: 3,
-        nome: 'Queijo',
-        qtd: 0
-      },
-    ]
-  },
-  {
-    nome: 'Limpeza',
-    data: [
-      {
-        id: 4,
-        nome: 'Desinfetante',
-        qtd: 0
-      },
-      {
-        id: 5,
-        nome: 'Detergente',
-        qtd: 0
-      },
-      {
-        id: 6,
-        nome: 'Sabão em pó',
-        qtd: 0
-      },
-    ]
-  }
-];
-
 export default function Index() {
 
-  function RenderItem({item}) {
+  const { dispensa, dispatch } = useDispensa();
+
+  function incItem(id: number) {
+    dispatch({ type: 'INCREMENTAR_QTD_DISPENSA', payload: { itemId: id } });
+  }
+
+  function decItem(id: number) {
+    dispatch({ type: 'DECREMENTAR_QTD_DISPENSA', payload: { itemId: id } });    
+  }
+
+  function RenderItem({item}: {item: IItemDispensa}) {
     return(
       <View style={{ flexDirection: 'row', backgroundColor: '#b3d9ff', padding: 15, alignItems: 'center'}}> 
         <Feather name="edit-2" size={20} color="black" />
@@ -55,16 +23,18 @@ export default function Index() {
         <Text style={{ flex: 1}}>{item.nome}</Text>
         <Button
           title="-"
+          onPress={ () => decItem(item.id) }
         />
-        <Text style={{ marginHorizontal: 5 }}>{item.qtd}</Text>
+        <Text style={{ marginHorizontal: 5 }}>{item.qtdDispensa}</Text>
         <Button
           title="+"
+          onPress={ () => incItem(item.id) }
         />
       </View>
     );
   }
 
-  function RenderSection({section}) {
+  function RenderSection({section}: {section: ISecao}) {
     return (
       <View style={{ flexDirection: 'row', backgroundColor: '#4da6ff', padding: 15, alignItems: 'center'}}> 
         <Text style={{ flex: 1, fontSize: 18, fontWeight: 'bold', textAlign: 'center' }}>{section.nome}</Text>
